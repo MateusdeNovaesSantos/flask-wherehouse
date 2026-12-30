@@ -1,0 +1,29 @@
+{% with messages = get_flashed_messages() %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/vendor/bootstrap/css/bootstrap.min.css')}}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/custom.css')}}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/base.css')}}">
+    {% block styles %}{% endblock %}
+    <script src="{{ url_for('static', filename='css/vendor/bootstrap/js/bootstrap.bundle.min.js') }}" defer></script>
+    {% block scripts %}{% endblock %}
+    <title>{% block title %}{% endblock %}</title>
+</head>
+<body class="d-flex flex-column min-vh-100">
+    <section class="top-bar w-100 d-flex align-items-center border-bottom">
+        <nav class="w-100 d-flex justify-content-between align-items-center">
+            <p class="m-0">{{ current_user.name }}</p>
+            <div>
+                {% block nav_action_btn %}<a href="{{ url_for('inventory.dashboard') }}" class="btn btn-primary m-0">Estoque</a>{% endblock %}
+                {% block nav_action_btn2 %}<a href="{{ url_for('auth.logout') }}" class="btn btn-outline-primary m-0">Sair</a>{% endblock %}
+            </div>
+        </nav>
+    </section>
+    <main class="d-flex justify-content-center pt-5 main-content flex-grow-1">
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>

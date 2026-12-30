@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block styles %}{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/inventory/dashboard.js') }}" defer></script>
+{% endblock %}
+{% block title %}Dashboard{% endblock %}
+
+{% block nav_action_btn %}
+<button type="button" class="btn btn-primary m-0" data-bs-toggle="modal" data-bs-target="#novoProduto">
+    + Novo Produto
+</button>
+{% endblock %}
+
+{% block content %}
+
+<div class="modal fade" id="novoProduto" tabindex="-1" aria-labelledby="novoProdutoLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h1 class="modal-title fs-5" id="novoProdutoLabel">Adicione um novo produto</h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <form id="form-product">
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label for="item-name" class="form-label">Nome do item</label>
+                        <input type="text" id="item-name" class="form-control" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="item-price" class="form-label">Preço do item</label>
+                        <input type="number" step="0.01" id="item-price" class="form-control" required>
+                    </div>
+                </div>    
+            </form>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fechar</button>
+                <button type="submit" form="form-product" data-bs-dismiss="modal" class="btn btn-primary">Adicionar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="response" class="card h-50 overflow-scroll d-none"></div>
+{% endblock %}

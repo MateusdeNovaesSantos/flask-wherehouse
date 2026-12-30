@@ -1,0 +1,26 @@
+{% extends "base_auth.html" %}
+
+{% block styles %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/auth/register.css') }}">
+{% endblock %}
+{% block scripts %}{% endblock %}
+{% block title %}Register{% endblock %}
+
+{% block content %}
+    <div class="card-register card rounded-3 border border-0 shadow-lg bg-white p-4">
+        <div class="d-flex justify-content-center">
+            <h1>Register</h1>
+        </div>
+        <form method="POST">
+            <div class="mb-3">
+                <label for="name" class="form-label mb-1">Nome</label>
+                <input type="text" id="name" name="name" class="form-control" placeholder="enderecoemail@exemplo.me">
+            </div> 
+            <div class="mb-3">
+                <label for="password" class="form-label mb-1">Senha</label>
+                <input type="password" id="password" name="password" class="form-control" placeholder="••••••••••">
+            </div>
+            <button type="submit" class="btn btn-primary w-100">Registrar</button>        
+        </form>
+    </div>
+{% endblock %}

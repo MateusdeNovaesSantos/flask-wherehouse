@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+
+{% block styles %}{% endblock %}
+{% block scripts %}{% endblock %}
+{% block title %}Index{% endblock %}
+
+{% block content %}
+    <div class="d-flex flex-column">
+        <h1 class="text-primary">Saudação {{ current_user.name }}! Você tem {{ current_user.age }} anos de idade</h1>
+        <p><strong>Seu IP:</strong> {{ ip }}</p>
+        <p><strong>Navegador/Cliente:</strong> {{ navegador }}</p>
+    </div>
+{% endblock %}

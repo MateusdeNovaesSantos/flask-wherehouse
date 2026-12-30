@@ -1,0 +1,20 @@
+{% with messages = get_flashed_messages() %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/vendor/bootstrap/css/bootstrap.min.css')}}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/custom.css')}}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/base_auth.css')}}">
+    {% block styles %}{% endblock %}
+    <script src="{{ url_for('static', filename='css/vendor/bootstrap/js/bootstrap.bundle.min.js') }}" defer></script>
+    {% block scripts %}{% endblock %}
+    <title>{% block title %}{% endblock %}</title>
+</head>
+<body>
+    <main class="base-auth min-vh-100 min-vw-100 d-flex justify-content-center align-items-center">
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>
